@@ -65,7 +65,7 @@ Add six healthy controls to the picture: all of them sit near the middle, around
 
 **Intuition.** Rather than sorting a pile of apples by how they look in general, you define groups by "too sour vs. too soft vs. too small" — categories defined relative to a reference standard. Confounds that push patients and controls the same way (age, scanner quirks) tend to cancel, so the discovered subtypes are more likely to reflect disease.
 
-**Notation, as shorthand.** A hyperplane is just the line you drew between clouds of points: a weighted sum of the connections, `w₁·conn1 + w₂·conn2 + … = b`, with patients of one direction falling on one side. HYDRA estimates several such `w`'s at once — one per subtype face.
+**Notation, as shorthand.** A hyperplane is just the line you drew between clouds of points: a weighted sum of the connections, $`w_1 \cdot \mathrm{conn}_1 + w_2 \cdot \mathrm{conn}_2 + \cdots = b`$, with patients of one direction falling on one side. HYDRA estimates several such $`w`$'s at once — one per subtype face.
 
 ## 5. Normative modeling: growth charts for the brain, on six controls
 
@@ -75,7 +75,7 @@ The second method takes a completely different angle. Pediatricians use **growth
 
 Now subtyping becomes: *do patients share patterns of departure from normal?* Two patients might have different raw fingerprints but the same deviation pattern — both too low in the same network — and normative modeling catches what raw similarity misses. Clustering then runs on deviation maps (using the same by-hand k-means procedure as Section 3).
 
-**Notation.** The deviation is a z-score: `z = (observed − expected) / typical spread`. Nothing beyond the arithmetic you just did.
+**Notation.** The deviation is a z-score: $`z = (\text{observed} - \text{expected}) / \text{typical spread}`$. Nothing beyond the arithmetic you just did.
 
 ```mermaid
 flowchart TB
