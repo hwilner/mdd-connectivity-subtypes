@@ -6,14 +6,9 @@
 
 The pipeline in one picture — Paper 1's harmonized connectivity matrices feed three subtyping routes (HYDRA, normative-deviation clustering, unsupervised baselines), and every claimed subtype must survive leave-one-site-out validation before feeding Paper 3 (standalone version: [figures/concept_figure.md](figures/concept_figure.md)):
 
-```mermaid
-flowchart LR
-    A["Harmonized connectivity matrices<br/>(Paper 1 output)"] --> H["HYDRA<br/>semi-supervised subtypes"]
-    A --> N["Normative modeling<br/>deviation-map subtypes"]
-    A --> B["Baselines<br/>k-means / hierarchical"]
-    H & N & B --> V{"Leave-one-site-out<br/>validation"}
-    V --> R["Cross-site-replicable subtypes?<br/>+ inputs for Paper 3"]
-```
+![Concept figure: harmonized connectivity matrices feed three parallel subtyping routes, and only subtypes surviving site holdout are kept](figures/01-concept-schematic.png)
+
+*Figure 1: Harmonized connectivity matrices feed three parallel subtyping routes, and only subtypes surviving site holdout are kept. (Editable Mermaid source: [figures/concept_figure.md](figures/concept_figure.md).)*
 
 ## Background
 
