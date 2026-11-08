@@ -69,6 +69,25 @@ python tools/check_docs.py
 
 Each individual check was also confirmed to fail on a constructed violation: renaming a label in the SVG fails the figure-parity check, and editing the committed staging report makes `make check-repro` exit non-zero.
 
+### A clean checkout
+
+The repository was cloned fresh from `origin` into an empty directory, installed into a virtual environment that had never seen the working copy, and run there. The package resolved to the fresh clone, the test suite reported 55 passed, all 7 documentation checks passed, and the committed staging report reproduced.
+
+### Continuous integration
+
+The workflow `.github/workflows/ci.yml` runs on every push to `main` and on every pull request.
+
+| Job | What it does |
+|---|---|
+| `pytest (py3.10, numpy 1.x)` | The test suite on Python 3.10 against NumPy 1.x. |
+| `pytest (py3.11, numpy 1.x)` | The test suite on Python 3.11 against NumPy 1.x. |
+| `pytest (py3.11, numpy 2.x)` | The test suite on Python 3.11 against NumPy 2.x. |
+| `pytest (py3.12, numpy 2.x)` | The test suite on Python 3.12 against NumPy 2.x. |
+| `documentation guard and staging reproducibility` | The 7 documentation checks, the staging reproducibility check, and a staging benchmark run into a scratch directory. |
+| `install from a clean checkout` | Installs the package without the development extras and checks that the documented public API is importable. |
+
+**Outcome of the run on the merge commit** (`98e4aa4`, run [42456915998](https://github.com/hwilner/mdd-connectivity-subtypes/actions/runs/42456915998)): all 6 jobs succeeded. The log of the pytest job reports 55 passed, and the log of the documentation job reports all 7 checks passed, the committed staging report reproduced, and the benchmark wrote its report to the scratch directory with a recovery diagnostic of 0.113.
+
 ## What this record does not cover
 
 - **No real subject data.** No REST-meta-MDD derivative was read, staged, or analysed. The data use agreement is still pending. Nothing here is a result about major depressive disorder.
