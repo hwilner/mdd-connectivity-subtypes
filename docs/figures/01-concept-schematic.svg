@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Editable source of the concept figure rendered as
+  docs/figures/01-concept-schematic.png.
+
+  The figure mirrors the Mermaid diagram in docs/figures/concept_figure.md.
+  The Mermaid block is the human-editable description of the diagram; this
+  SVG is the drawing that is rasterised into the PNG that the introduction
+  embeds. The repository guard tools/check_docs.py checks that the two
+  still agree.
+
+  To regenerate the PNG (requires LibreOffice), convert this file with the
+  headless SVG to PNG filter and overwrite
+  docs/figures/01-concept-schematic.png.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="700" viewBox="0 0 1500 700" font-family="DejaVu Sans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#3b5f8a"/>
+    </marker>
+    <style>
+      .box { fill: #eef3fa; stroke: #3b5f8a; stroke-width: 2.5; }
+      .label { font-size: 21px; fill: #14243a; text-anchor: middle; }
+      .sub { font-size: 18px; fill: #14243a; text-anchor: middle; }
+      .edge { stroke: #3b5f8a; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect width="1500" height="700" fill="#ffffff"/>
+
+  <!-- Paper 1 output -->
+  <rect class="box" x="30" y="300" width="290" height="110" rx="10"/>
+  <text class="label" x="175" y="340">Harmonized</text>
+  <text class="label" x="175" y="368">connectivity matrices</text>
+  <text class="sub" x="175" y="394">(Paper 1 output)</text>
+
+  <!-- The three subtyping routes -->
+  <rect class="box" x="400" y="60" width="320" height="95" rx="10"/>
+  <text class="label" x="560" y="100">HYDRA</text>
+  <text class="sub" x="560" y="128">semi-supervised subtypes</text>
+
+  <rect class="box" x="400" y="300" width="320" height="95" rx="10"/>
+  <text class="label" x="560" y="340">Normative modeling</text>
+  <text class="sub" x="560" y="368">deviation-map subtypes</text>
+
+  <rect class="box" x="400" y="540" width="320" height="95" rx="10"/>
+  <text class="label" x="560" y="580">Baselines</text>
+  <text class="sub" x="560" y="608">k-means / hierarchical</text>
+
+  <!-- The leave-one-site-out gate -->
+  <polygon class="box" points="1090,350 940,210 790,350 940,490"/>
+  <text class="label" x="940" y="342">Leave-one-site-out</text>
+  <text class="label" x="940" y="370">validation</text>
+
+  <!-- The surviving output -->
+  <rect class="box" x="1130" y="295" width="340" height="115" rx="10"/>
+  <text class="label" x="1300" y="340">Cross-site-replicable</text>
+  <text class="label" x="1300" y="368">subtypes?</text>
+  <text class="sub" x="1300" y="394">+ inputs for Paper 3</text>
+
+  <!-- Edges -->
+  <path class="edge" d="M 320 330 L 360 330 L 360 107 L 396 107"/>
+  <path class="edge" d="M 320 355 L 360 355 L 360 347 L 396 347"/>
+  <path class="edge" d="M 320 380 L 360 380 L 360 587 L 396 587"/>
+  <path class="edge" d="M 720 107 L 760 107 L 760 280 L 861 280"/>
+  <path class="edge" d="M 720 347 L 786 347"/>
+  <path class="edge" d="M 720 587 L 760 587 L 760 420 L 861 420"/>
+  <path class="edge" d="M 1090 350 L 1126 350"/>
+</svg>
