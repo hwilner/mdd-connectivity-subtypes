@@ -116,7 +116,7 @@ flowchart LR
 
 ## 8. The data and the honest dependency
 
-REST-meta-MDD Phase II (~2,400 subjects, ~25 sites [1][8]) is the largest harmonized multi-site resting-state depression resource available for this kind of test. Access is governed by a **Data Use Agreement (DUA)** through the R-fMRI Maps Project. Until that is in place, everything here runs on synthetic data via the Paper 1 staging pipeline (`make benchmark`), which verifies the machinery end-to-end but cannot answer the scientific question. We say this plainly because pretending otherwise is how the field got into the Drysdale situation.
+REST-meta-MDD Phase II (~2,400 subjects, ~25 sites [1][8]) is the harmonized multi-site resting-state depression resource this paper uses, and the one whose many separate hospitals make the out-of-site test of Section 7 possible. A larger release from the same consortium now exists; the scope question it raises is recorded in [docs/DECISIONS.md](DECISIONS.md). Access is governed by a **Data Use Agreement (DUA)** through the R-fMRI Maps Project. Until that is in place, everything here runs on synthetic data via the Paper 1 staging pipeline (`make benchmark`), which verifies the machinery end-to-end but cannot answer the scientific question. We say this plainly because pretending otherwise is how the field got into the Drysdale situation.
 
 ## 9. Where this paper sits in the series
 

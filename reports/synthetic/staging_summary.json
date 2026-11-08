@@ -1,0 +1,87 @@
+{
+  "dataset": {
+    "n_controls": 160,
+    "n_features": 30,
+    "n_patients": 320,
+    "n_shifted_features": 6,
+    "n_sites": 8,
+    "n_subjects": 480
+  },
+  "known_limitations": [
+    "The generator plants a site offset on every feature. This repository does not harmonize: ComBat is Paper 1's job, in hwilner/mdd-subtyping-replication-framework. The site offset therefore stays in the deviation scores and inflates the residual spread, which is why the stability curve below does not recover the planted two-subtype structure.",
+    "The stability curve peaks at k = 1 for every dataset, because a one-cluster solution cannot disagree with itself. This is the degeneracy recorded as D-002 in docs/DECISIONS.md.",
+    "Nothing in this report is a finding about depression. The subjects are synthetic."
+  ],
+  "normative_reference": {
+    "covariate_names": [
+      "age",
+      "sex"
+    ],
+    "n_controls": 160,
+    "n_covariates": 2,
+    "n_subjects_outside_the_control_range": 8,
+    "residual_sd_max": 0.229405,
+    "residual_sd_min": 0.071386
+  },
+  "provenance": {
+    "generator": "mdd_subtypes.synthetic.simulate_multisite",
+    "master_seed": 20250201,
+    "note": "Software staging output on synthetic data. NOT a scientific result: no real subject data were used and nothing here may be quoted as a finding about depression.",
+    "provenance_source": "SYNTHETIC_GENERATOR",
+    "synthetic": true
+  },
+  "recovery_diagnostic": {
+    "expected_mean_z": [
+      2.577924,
+      -1.773065,
+      2.699089,
+      2.437019,
+      -2.680735,
+      2.457979
+    ],
+    "max_absolute_error": 0.112835,
+    "mean_abs_z_shifted": 2.434714,
+    "mean_abs_z_unshifted": 0.816269,
+    "observed_mean_z": [
+      2.603606,
+      -1.74868,
+      2.586254,
+      2.392438,
+      -2.665512,
+      2.538135
+    ],
+    "shifted_features": [
+      0,
+      4,
+      12,
+      13,
+      24,
+      25
+    ]
+  },
+  "stability_curve": {
+    "best_k": 1,
+    "ks": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "mean_ari": [
+      1.0,
+      0.171384,
+      0.578121,
+      0.461936,
+      0.701913
+    ],
+    "n_splits": 10,
+    "sd_ari": [
+      0.0,
+      0.261029,
+      0.21829,
+      0.105095,
+      0.146154
+    ]
+  }
+}

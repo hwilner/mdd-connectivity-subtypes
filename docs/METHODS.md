@@ -4,7 +4,9 @@ This document is for **new contributors**. It records what is already built, wha
 
 ## Done
 
-- Repository scaffolding: `src/` subtype-characterization and stability utilities, `tests/` synthetic tests, docs structure.
+- Repository scaffolding: `src/mdd_subtypes/` subtype-characterization and stability utilities, `tests/` synthetic tests, `scripts/` staging benchmark, `tools/` documentation guard, docs structure.
+- The two utilities the planned pipelines are built on: the split-half stability machinery of decision D2 (`mdd_subtypes.stability`) and the control-only normative reference model of decision D3 (`mdd_subtypes.normative`), with synthetic tests for each.
+- A synthetic staging path that runs the whole chain end to end (`make benchmark`) and a check that the committed staging report still reproduces (`make check-repro`). **No scientific result exists**: every number the repository produces comes from synthetic data, and the staging report says so in its own provenance block.
 - [docs/INTRODUCTION.md](INTRODUCTION.md): verified research plan, questions, and reference list.
 - Open issues defining the work plan: **#5** Import Paper 1 harmonized data and LOSO benchmark; **#4** HYDRA semi-supervised subtype discovery; **#1** Normative-model deviation subtyping; **#2** Cross-site subtype validation and release; **#3** Results writeup and Paper 3 handoff.
 - Inherited from Paper 1 (`mdd-subtyping-replication-framework`): the ComBat harmonization pipeline, the leave-one-site-out (LOSO) replication framework with three replication metrics, the registry of eight published MDD findings, and staging scripts (`make benchmark`) whose synthetic demo is green. Nothing here re-implements harmonization or LOSO; we consume Paper 1's outputs.

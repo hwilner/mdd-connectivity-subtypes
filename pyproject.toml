@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mdd-subtypes"
+version = "0.1.0"
+description = "Subtype-characterization and stability utilities for the MDD connectivity-subtype series (Paper 2)."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Harel Wilner" }]
+dependencies = [
+    "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+# scikit-learn is not used by the package. It is a development dependency
+# because the test suite compares the package's adjusted Rand index against
+# the reference implementation, and a fallback that is only validated where
+# the reference is absent is a latent wrong answer.
+dev = ["pytest>=7.0", "scikit-learn>=1.3"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
