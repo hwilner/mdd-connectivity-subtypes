@@ -1,0 +1,148 @@
+# Continuous integration for the MDD connectivity-subtype utilities.
+#
+# The repository documents a validation command and a staging path, and
+# before this workflow existed nothing ran either of them on push. The
+# documentation guard, the test suite and the staging reproducibility
+# check are what keep the documents, the code and the committed staging
+# report from drifting apart silently.
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: pytest (py${{ matrix.python-version }}, ${{ matrix.numpy-label }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # The rows are written out one by one on purpose: a two
+        # dimensional matrix would pair every Python version with every
+        # NumPy constraint, and NumPy 1.x does not support every Python
+        # version.
+        include:
+          - python-version: "3.10"
+            numpy-label: "numpy 1.x"
+            numpy-spec: "numpy>=1.24,<2"
+          - python-version: "3.11"
+            numpy-label: "numpy 1.x"
+            numpy-spec: "numpy>=1.24,<2"
+          - python-version: "3.11"
+            numpy-label: "numpy 2.x"
+            numpy-spec: "numpy>=2,<3"
+          - python-version: "3.12"
+            numpy-label: "numpy 2.x"
+            numpy-spec: "numpy>=2,<3"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Install package and development dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]" "${{ matrix.numpy-spec }}"
+
+      - name: Byte-compile all sources
+        run: python -m compileall -q src scripts tests tools
+
+      - name: Run the test suite
+        run: python -m pytest -q --junitxml=pytest-report.xml
+
+      - name: Upload the test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pytest-report-py${{ matrix.python-version }}-${{ matrix.numpy-label }}
+          path: pytest-report.xml
+          if-no-files-found: ignore
+
+  checks:
+    name: documentation guard and staging reproducibility
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Install package and development dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+
+      - name: Check the documentation against the tree
+        # Fails when the documents name a path the tree does not have, when
+        # the documented validation command cannot run, when the dataset
+        # counts are quoted from the wrong release, when an internal link
+        # does not resolve, or when a figure and its source disagree.
+        run: python tools/check_docs.py
+
+      - name: Check the committed staging report still reproduces
+        # The committed report is the only number the repository publishes,
+        # and it is synthetic. If the code drifts, the report goes stale
+        # silently unless something checks it.
+        run: python scripts/run_synthetic_benchmark.py --check
+
+      - name: Run the staging benchmark from scratch
+        run: python scripts/run_synthetic_benchmark.py --output "${{ runner.temp }}/staging_summary.json"
+
+  install:
+    name: install from a clean checkout
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Install the package without the development extras
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install .
+
+      - name: Import the package and check the public API
+        run: |
+          python - <<'PY'
+          import mdd_subtypes
+
+          expected = {
+              "adjusted_rand_index",
+              "deviation_scores",
+              "extrapolation_mask",
+              "fit_normative_reference",
+              "kmeans",
+              "simulate_multisite",
+              "split_half_stability",
+              "stability_curve",
+          }
+          missing = expected - set(mdd_subtypes.__all__)
+          assert not missing, f"missing from the public API: {sorted(missing)}"
+          print("public API OK:", ", ".join(sorted(mdd_subtypes.__all__)))
+          PY
