@@ -10,7 +10,7 @@ The pre-registration in [docs/METHODS.md](METHODS.md) is not amended by this fil
 
 **What was observed.** The README quoted the participant counts of one release while the introduction and the methods quoted the counts of another, and the two releases are not the same dataset.
 
-The resource this paper has always been written against — the one Paper 1 stages, the one whose site structure the leave-one-site-out design needs, and the one the R-fMRI Maps Project serves under a data use agreement — holds 1,300 MDD patients and 1,128 healthy controls, 2,428 participants across 25 cohorts.
+The resource this paper has always been written against — the one the companion repository stages, the one whose site structure the leave-one-site-out design needs, and the one the R-fMRI Maps Project serves under a data use agreement — holds 1,300 MDD patients and 1,128 healthy controls, 2,428 participants across 25 cohorts.
 
 The later release from the same consortium holds 1,660 MDD patients and 1,341 healthy controls across 23 cohorts, and adds bipolar and schizophrenia participants alongside them. It also changes the preprocessing pipeline.
 
@@ -19,7 +19,7 @@ The later release from the same consortium holds 1,660 MDD patients and 1,341 he
 **Options.**
 
 - **A. Stay with the current resource.** No change to the plan. The counts in the documents are corrected and the later release is recorded as a possible extension.
-- **B. Extend the scope to the later release.** The staging layout in Paper 1, the harmonization, and the site structure all have to be revisited; the LOSO folds change with them.
+- **B. Extend the scope to the later release.** The staging layout in the companion repository, the harmonization, and the site structure all have to be revisited; the LOSO folds change with them.
 - **C. Do both.** Treat the later release as a replication cohort for the subtypes found in the current one. This adds a second, independent out-of-site test, which is the strongest version of the design.
 
 **What this sweep did.** It corrected the counts in the documents so that they describe the resource the paper actually consumes, and left the scope question open.
@@ -45,13 +45,13 @@ This is visible in the committed staging report: the mean split-half agreement i
 
 **What this sweep did.** It implemented the rule exactly as pre-registered, reported the whole curve in the staging report, and recorded the degeneracy here rather than quietly changing the rule. The implementation notes the degeneracy in the module docstring so that it cannot be forgotten by the next reader.
 
-## D-003. What `make benchmark` means in this series
+## D-003. What `make benchmark` means across repositories
 
 **Status:** OPEN — owner decision, low stakes.
 
-**What was observed.** Paper 1 (`mdd-subtyping-replication-framework`) has a `make benchmark` target that runs the leave-one-site-out benchmark on real data, and a separate `make benchmark-demo` that runs it on synthetic data. This repository now has a `make benchmark` that runs the synthetic staging path, because every real-data step here is blocked on the data use agreement and there is no real-data path to run.
+**What was observed.** The companion repository (`mdd-subtyping-replication-framework`) has a `make benchmark` target that runs the leave-one-site-out benchmark on real data, and a separate `make benchmark-demo` that runs it on synthetic data. This repository now has a `make benchmark` that runs the synthetic staging path, because every real-data step here is blocked on the data use agreement and there is no real-data path to run.
 
-**Why it matters.** Two repositories in one series use the same command for different things, and the methods of this paper tell a contributor that `make benchmark` must pass on synthetic data. A contributor who has read Paper 1 will reasonably run the other command.
+**Why it matters.** Two related repositories use the same command for different things, and the methods of this paper tell a contributor that `make benchmark` must pass on synthetic data. A contributor who has read the companion repository will reasonably run the other command.
 
 **Options.**
 

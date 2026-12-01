@@ -1,4 +1,4 @@
-# Results — MDD Connectivity Subtypes (Paper 2)
+# Results — MDD Connectivity Subtypes
 
 This document is the paper-style results record. It has two kinds of content, and they are not interchangeable:
 
@@ -54,7 +54,7 @@ The methods behind every table are in [docs/METHODS.md](METHODS.md); the open ow
 | 4 | — | — | — | — | — |
 | 5 | — | — | — | — | — |
 
-*Table 5: Head-to-head comparison of the subtyping routes under identical leave-one-site-out conditions — pre-registered shell, per decision D6. All routes are evaluated on the same LOSO folds, the same k-selection rule (D2), and the same Paper 1 replication metrics; a route "wins" only if it is both stable out-of-site and clinically valid out-of-site. Authorized by issue #16 (deviation-based clustering and overlap vs HYDRA) on top of issue #8 (normative fits) and issue #12 (patient deviation matrix); the baselines are the Drysdale-style pipeline with the Dinga et al. safeguards.*
+*Table 5: Head-to-head comparison of the subtyping routes under identical leave-one-site-out conditions — pre-registered shell, per decision D6. All routes are evaluated on the same LOSO folds, the same k-selection rule (D2), and the same companion replication metrics; a route "wins" only if it is both stable out-of-site and clinically valid out-of-site. Authorized by issue #16 (deviation-based clustering and overlap vs HYDRA) on top of issue #8 (normative fits) and issue #12 (patient deviation matrix); the baselines are the Drysdale-style pipeline with the Dinga et al. safeguards.*
 
 | Route | k selected (D2) | LOSO mean assignment agreement | ARI vs HYDRA solution | Notes |
 |---|---|---|---|---|
@@ -79,7 +79,7 @@ The methods behind every table are in [docs/METHODS.md](METHODS.md); the open ow
 
 ## Figures
 
-*Figure 1 (committed): The analysis design. Paper 1's harmonized connectivity matrices feed three subtyping routes — HYDRA, normative-deviation clustering, and unsupervised baselines — and every claimed subtype must survive leave-one-site-out validation before feeding Paper 3. Source and editable forms: [figures/concept_figure.md](figures/concept_figure.md).*
+*Figure 1 (committed): The analysis design. The companion repository's harmonized connectivity matrices feed three subtyping routes — HYDRA, normative-deviation clustering, and unsupervised baselines — and every claimed subtype must survive leave-one-site-out validation before feeding later work. Source and editable forms: [figures/concept_figure.md](figures/concept_figure.md).*
 
 ![Concept figure: harmonized connectivity matrices feed three parallel subtyping routes, and only subtypes surviving site holdout are kept](figures/01-concept-schematic.png)
 
@@ -96,4 +96,4 @@ The methods behind every table are in [docs/METHODS.md](METHODS.md); the open ow
 | 2026-11-08 | Engineering sweep (issues #19–21): scaffolding, documentation guard, CI | 55/55 tests pass; guard 7/7; staging report reproduces; CI 6/6 jobs green on the merge commit |
 | 2026-11-13 | Programme audit re-run on main (this document's commit) | 55/55 tests pass (Python 3.12, NumPy 2.2.5, pytest 9.2.0, scikit-learn 1.7.2, CPU); `make benchmark` byte-identical to the committed report; `make check-repro` pass; guard 7/7 |
 
-**What no table in this document covers.** No real subject data have been read, staged, or analysed; the REST-meta-MDD Phase II data use agreement is still pending (issue #5). There is no HYDRA implementation yet (issue #9), no harmonization in this repository (ComBat is Paper 1's job), no LOSO evaluation (inherited from Paper 1, not re-implemented here), and no clinical association analysis (decision D4). The k-selection rule is applied exactly as pre-registered and remains degenerate at k = 1 (decision D-002, open).
+**What no table in this document covers.** No real subject data have been read, staged, or analysed; the REST-meta-MDD Phase II data use agreement is still pending (issue #5). There is no HYDRA implementation yet (issue #9), no harmonization in this repository (ComBat is the companion repository's job), no LOSO evaluation (inherited from the companion repository, not re-implemented here), and no clinical association analysis (decision D4). The k-selection rule is applied exactly as pre-registered and remains degenerate at k = 1 (decision D-002, open).

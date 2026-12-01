@@ -150,7 +150,8 @@ def build_report(seed: int = DEFAULT_MASTER_SEED) -> dict:
         "recovery_diagnostic": recovery,
         "known_limitations": [
             "The generator plants a site offset on every feature. This "
-            "repository does not harmonize: ComBat is Paper 1's job, in "
+            "repository does not harmonize: ComBat is the companion "
+            "repository's job, in "
             "hwilner/mdd-subtyping-replication-framework. The site offset "
             "therefore stays in the deviation scores and inflates the "
             "residual spread, which is why the stability curve below does "

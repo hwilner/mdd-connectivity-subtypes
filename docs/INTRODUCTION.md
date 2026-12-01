@@ -1,10 +1,10 @@
 # Introduction — MDD Connectivity Subtypes
 
-**Series note:** This is **Paper 2 of 3** in the MDD subtyping series. **It builds directly on Paper 1** (`mdd-subtyping-replication-framework`), which provides the harmonized REST-meta-MDD Phase II dataset and the leave-one-site-out replication benchmark used here for subtype discovery and validation.
+This repository **builds directly on the companion repository** `mdd-subtyping-replication-framework`, which provides the harmonized REST-meta-MDD Phase II dataset and the leave-one-site-out replication benchmark used here for subtype discovery and validation.
 
 ## Concept figure
 
-The pipeline in one picture — Paper 1's harmonized connectivity matrices feed three subtyping routes (HYDRA, normative-deviation clustering, unsupervised baselines), and every claimed subtype must survive leave-one-site-out validation before feeding Paper 3 (standalone version: [figures/concept_figure.md](figures/concept_figure.md)):
+The pipeline in one picture — the companion repository's harmonized connectivity matrices feed three subtyping routes (HYDRA, normative-deviation clustering, unsupervised baselines), and every claimed subtype must survive leave-one-site-out validation before feeding later work on treatment-response prediction (standalone version: [figures/concept_figure.md](figures/concept_figure.md)):
 
 ![Concept figure: harmonized connectivity matrices feed three parallel subtyping routes, and only subtypes surviving site holdout are kept](figures/01-concept-schematic.png)
 
@@ -20,7 +20,7 @@ The biotyping program reached its peak visibility with Drysdale et al. (2017), w
 
 This paper adopts two complementary strategies designed to be more robust than naive clustering. First, HYDRA (Heterogeneity through Discriminative Analysis) is a semi-supervised method that simultaneously separates patients from controls and partitions patients by identifying multiple max-margin hyperplanes, each face of the resulting polytope corresponding to a candidate disease subtype [9]. Because subtypes are defined by discriminative disease effects rather than overall similarity, HYDRA is less prone to discovering clusters driven by confounds. Second, normative modeling reframes heterogeneity as individual deviation from a normative reference: a model of connectivity as a function of age and sex is fit on controls, and each patient's pattern of deviation (extreme positive or negative z-scores) is used as a fingerprint of their atypicality [7][10]. Subtyping on deviation maps asks whether patients share *patterns of departure from normal*, which need not align with raw-connectivity similarity.
 
-Both strategies depend absolutely on the infrastructure built in Paper 1: ComBat harmonization removes site/scanner batch effects while preserving biological variance of interest [6], and the leave-one-site-out (LOSO) benchmark ensures that any claimed subtype reproduces on a site the model never saw. REST-meta-MDD Phase II (~2,400 subjects, ~25 sites, harmonized resting-state fMRI) [1][8] is the harmonized multi-site MDD resting-state resource this paper consumes, and its site structure is what makes an out-of-site test possible at all. A larger release from the same consortium has since been assembled, with a different preprocessing pipeline and a different set of cohorts; whether to extend the scope to it is recorded as an open decision in [docs/DECISIONS.md](DECISIONS.md).
+Both strategies depend absolutely on the infrastructure built in the companion repository `mdd-subtyping-replication-framework`: ComBat harmonization removes site/scanner batch effects while preserving biological variance of interest [6], and the leave-one-site-out (LOSO) benchmark ensures that any claimed subtype reproduces on a site the model never saw. REST-meta-MDD Phase II (~2,400 subjects, ~25 sites, harmonized resting-state fMRI) [1][8] is the harmonized multi-site MDD resting-state resource this paper consumes, and its site structure is what makes an out-of-site test possible at all. A larger release from the same consortium has since been assembled, with a different preprocessing pipeline and a different set of cohorts; whether to extend the scope to it is recorded as an open decision in [docs/DECISIONS.md](DECISIONS.md).
 
 ## Prior work and gap
 
@@ -37,26 +37,26 @@ Prior MDD connectivity subtyping studies used modest single- or few-site samples
 
 | Dataset | Size | Content | Access |
 | --- | --- | --- | --- |
-| Harmonized REST-meta-MDD Phase II | ~2,400 subjects, ~25 sites | ComBat-harmonized FC matrices + phenotypes (Paper 1 pipeline) | Internal (Paper 1) + DUA via R-fMRI Maps Project [8] |
+| Harmonized REST-meta-MDD Phase II | ~2,400 subjects, ~25 sites | ComBat-harmonized FC matrices + phenotypes (companion pipeline) | Internal (`mdd-subtyping-replication-framework`) + DUA via R-fMRI Maps Project [8] |
 
 ## Methods
 
 - HYDRA semi-supervised subtyping of MDD patients against controls on harmonized connectivity features; number of subtypes *k* selected by cross-validated split-sample stability (adjusted Rand index) [9].
 - Normative modeling: control-based reference models of each connectivity edge (conditional on age, sex, site-residual covariates); per-patient deviation z-maps; clustering of deviation patterns with stability-based model selection [7][10].
 - Baselines: k-means and hierarchical clustering on raw connectivity, reproducing the Drysdale-style pipeline [3] with the statistical safeguards demanded by Dinga et al. [4].
-- All discovery and evaluation nested inside the Paper 1 leave-one-site-out benchmark: subtypes are learned on N−1 sites, assigned to the held-out site, and stability/association metrics computed there. Error bars reported per Varoquaux [5].
+- All discovery and evaluation nested inside the companion repository's leave-one-site-out benchmark: subtypes are learned on N−1 sites, assigned to the held-out site, and stability/association metrics computed there. Error bars reported per Varoquaux [5].
 - Clinical validation: subtype differences in symptom severity, episode status (first-episode vs. recurrent, per the Phase I DMN finding [1]), and symptom dimensions, tested out-of-site.
 
 ## Expected contributions
 
 - Either the first cross-site-replicable resting-state connectivity subtypes of MDD, or a rigorous null result with a power analysis defining the effect sizes the field should stop chasing.
 - A head-to-head methodological comparison of HYDRA, normative-deviation subtyping, and unsupervised baselines under identical LOSO conditions.
-- Open subtype assignments, trained models, and deviation maps that serve as direct inputs to Paper 3 (`mdd-ssri-response-prediction`).
+- Open subtype assignments, trained models, and deviation maps that serve as direct inputs to later work on treatment-response prediction.
 
 ## Scope and boundary
 
 - Discovery restricted to REST-meta-MDD Phase II; external validation in other public cohorts only where data agreements allow.
-- No treatment-response modeling — that is the exclusive remit of Paper 3.
+- No treatment-response modeling — that is the remit of later work.
 - We test dimensional deviation structure as well as discrete subtypes; we do not assume *a priori* that discrete biotypes exist [4][10].
 
 ## References

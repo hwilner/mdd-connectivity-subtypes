@@ -2,8 +2,8 @@
 #
 # The REST-meta-MDD Phase II data are protected by a data use agreement, so
 # every target in this repository runs on synthetic data. `make benchmark`
-# is this repository's staging path. Paper 1's `make benchmark` is the
-# real-data LOSO run and lives in hwilner/mdd-subtyping-replication-framework.
+# is this repository's staging path. The companion repository's `make benchmark`
+# is the real-data LOSO run and lives in hwilner/mdd-subtyping-replication-framework.
 
 .PHONY: install test benchmark check-repro
 

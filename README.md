@@ -1,6 +1,6 @@
-# MDD Connectivity Subtypes (Paper 2)
+# MDD Connectivity Subtypes
 
-This independent research repository plans and tracks the discovery and clinical characterization of connectivity subtypes of major depression using the Paper 1 framework. It ships the subtype-analysis utilities the planned pipelines are built on — the split-half stability machinery behind the k-selection rule and the control-only normative reference model behind the deviation-map route — with synthetic tests for both.
+This independent research repository plans and tracks the discovery and clinical characterization of connectivity subtypes of major depression using the harmonization and replication framework of the companion repository `mdd-subtyping-replication-framework`. It ships the subtype-analysis utilities the planned pipelines are built on — the split-half stability machinery behind the k-selection rule and the control-only normative reference model behind the deviation-map route — with synthetic tests for both.
 
 ## Introduction
 
@@ -8,7 +8,7 @@ Major depressive disorder is defined by a polythetic symptom criterion: two pati
 
 ![Concept figure: harmonized connectivity matrices feed three parallel subtyping routes, and only subtypes surviving site holdout are kept](docs/figures/01-concept-schematic.png)
 
-*Figure 1: Harmonized connectivity matrices (Paper 1's output) feed three parallel subtyping routes, and only subtypes surviving site holdout are kept. Editable source: [docs/figures/concept_figure.md](docs/figures/concept_figure.md).*
+*Figure 1: Harmonized connectivity matrices (the companion repository's output) feed three parallel subtyping routes, and only subtypes surviving site holdout are kept. Editable source: [docs/figures/concept_figure.md](docs/figures/concept_figure.md).*
 
 ## Extended introduction
 
@@ -20,7 +20,7 @@ The pre-registered design is in [docs/METHODS.md](docs/METHODS.md); the open own
 
 - **D1 — run both routes, then compare.** HYDRA defines subtypes by the direction of patient–control separation; normative modeling defines them by patterns of departure from a control-based reference. Both, plus unsupervised baselines, are compared head-to-head under identical LOSO conditions.
 - **D2 — k by split-half stability.** The primary k-selection rule maximizes the split-half adjusted Rand index; silhouette is the secondary diagnostic, and a material disagreement is itself reported. The rule's degeneracy at k = 1 is open decision D-002.
-- **D3 — control-only normative reference.** One model per connectivity edge, conditional on age and sex, fitted on controls only; site is handled by Paper 1's ComBat harmonization before modeling.
+- **D3 — control-only normative reference.** One model per connectivity edge, conditional on age and sex, fitted on controls only; site is handled by the companion repository's ComBat harmonization before modeling.
 - **D4 — clinical characterization out-of-site only**, with medication status as a mandatory covariate.
 - **D5 — dimensional shadow always reported.** Every clustering result is accompanied by the continuous deviation scores; weak cluster structure with replicating continuous deviation structure is the headline, not a forced k-cluster story.
 - **D6 — identical footing.** Same LOSO folds, same k-selection rule, same replication metrics, same clinical battery; a method wins only if it is both stable and clinically valid out-of-site.
@@ -33,7 +33,7 @@ The planned work is tracked as atomic GitHub issues with dependency notes (umbre
 
 | Issue | Task | Depends on |
 |---|---|---|
-| #5 | Import Paper 1 harmonized data and LOSO benchmark | Paper 1 outputs (external; DUA for real data) |
+| #5 | Import harmonized data and LOSO benchmark | Outputs of `mdd-subtyping-replication-framework` (external; DUA for real data) |
 | #4 | HYDRA semi-supervised subtype discovery (umbrella) | #5 |
 | #9 | HYDRA implementation with synthetic validation | #5 |
 | #13 | HYDRA subtype runs for k = 2..5 with stability metrics | #9 |
@@ -67,15 +67,11 @@ The repository is at the planning stage: **no scientific result exists yet**, an
 | Recovery diagnostic: max abs. error vs expected z | 0.113 |
 | Reproducibility | `make check-repro` reproduces the committed report exactly |
 
-## Series position
-
-This is **Paper 2** of the MDD subtyping series (3 papers). **It builds on Paper 1** (`mdd-subtyping-replication-framework`): the harmonized Phase II features, framework, and replication splits are its inputs.
-
 ## Research plan
 
 | Planned work | Expected outcome |
 |---|---|
-| Apply Paper 1 framework to REST-meta-MDD Phase II (1,300 MDD / 1,128 HC; 2,428 participants across 25 cohorts) | Cross-site-reproducible MDD subtypes. |
+| Apply the companion harmonization and replication framework to REST-meta-MDD Phase II (1,300 MDD / 1,128 HC; 2,428 participants across 25 cohorts) | Cross-site-reproducible MDD subtypes. |
 | Clinical/cognitive correlates of subtypes | Subtype phenotype profiles. |
 | Symptom-dimension mapping | Dimensional vs. categorical characterization. |
 | Stability analyses across sites and preprocessing choices | Robustness report. |

@@ -8,8 +8,9 @@ utilities can be checked against:
 
 * a control-only generative model for the features, in which age and sex
   carry a known effect;
-* a site offset on every feature, of the kind that Paper 1's ComBat step
-  removes and that this repository deliberately does not model;
+* a site offset on every feature, of the kind that the companion
+  repository's ComBat step removes and that this repository deliberately
+  does not model;
 * a subtype-specific shift on a subset of the features for the patients,
   so that the deviation route has something to recover.
 

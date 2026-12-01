@@ -1,4 +1,4 @@
-# Methods — MDD Connectivity Subtypes (Paper 2)
+# Methods — MDD Connectivity Subtypes
 
 This document is for **new contributors**. It records what is already built, what is planned, which decisions are still open (and how we'll decide them), and the hygiene rules every analysis must follow. It complements [docs/INTRODUCTION.md](INTRODUCTION.md) (the scientific pitch) and [docs/EXTENDED_INTRODUCTION.md](EXTENDED_INTRODUCTION.md) (the plain-language version).
 
@@ -8,26 +8,26 @@ This document is for **new contributors**. It records what is already built, wha
 - The two utilities the planned pipelines are built on: the split-half stability machinery of decision D2 (`mdd_subtypes.stability`) and the control-only normative reference model of decision D3 (`mdd_subtypes.normative`), with synthetic tests for each.
 - A synthetic staging path that runs the whole chain end to end (`make benchmark`) and a check that the committed staging report still reproduces (`make check-repro`). **No scientific result exists**: every number the repository produces comes from synthetic data, and the staging report says so in its own provenance block.
 - [docs/INTRODUCTION.md](INTRODUCTION.md): verified research plan, questions, and reference list.
-- Open issues defining the work plan: **#5** Import Paper 1 harmonized data and LOSO benchmark; **#4** HYDRA semi-supervised subtype discovery; **#1** Normative-model deviation subtyping; **#2** Cross-site subtype validation and release; **#3** Results writeup and Paper 3 handoff.
-- Inherited from Paper 1 (`mdd-subtyping-replication-framework`): the ComBat harmonization pipeline, the leave-one-site-out (LOSO) replication framework with three replication metrics, the registry of eight published MDD findings, and staging scripts (`make benchmark`) whose synthetic demo is green. Nothing here re-implements harmonization or LOSO; we consume Paper 1's outputs.
+- Open issues defining the work plan: **#5** Import harmonized data and LOSO benchmark from the companion repository; **#4** HYDRA semi-supervised subtype discovery; **#1** Normative-model deviation subtyping; **#2** Cross-site subtype validation and release; **#3** Results writeup and handoff to later work.
+- Inherited from the companion repository `mdd-subtyping-replication-framework`: the ComBat harmonization pipeline, the leave-one-site-out (LOSO) replication framework with three replication metrics, the registry of eight published MDD findings, and staging scripts (`make benchmark`) whose synthetic demo is green. Nothing here re-implements harmonization or LOSO; we consume the companion repository's outputs.
 
-**Hard dependency:** real-data work is blocked on the REST-meta-MDD Phase II DUA (via the R-fMRI Maps Project). Until then, all pipelines must run end-to-end on synthetic data via Paper 1's staging scripts (`make benchmark`), and any PR that breaks the synthetic path is blocked regardless of how promising the method looks.
+**Hard dependency:** real-data work is blocked on the REST-meta-MDD Phase II DUA (via the R-fMRI Maps Project). Until then, all pipelines must run end-to-end on synthetic data via the companion repository's staging scripts (`make benchmark`), and any PR that breaks the synthetic path is blocked regardless of how promising the method looks.
 
 ## Intended
 
 | Planned work | Tracking issue | Dependency |
 |---|---|---|
-| Import Paper 1 harmonized features + LOSO splits | #5 | Paper 1; DUA for real data |
+| Import harmonized features + LOSO splits | #5 | `mdd-subtyping-replication-framework`; DUA for real data |
 | HYDRA semi-supervised subtype discovery | #4 | #5 |
 | Normative-model deviation subtyping | #1 | #5 |
 | Cross-site validation + public release of assignments/models | #2 | #4, #1 |
-| Results writeup + handoff of subtype models to Paper 3 | #3 | #2 |
+| Results writeup + handoff of subtype models to later work | #3 | #2 |
 
 ## Planned decisions and rationale
 
 ### D1. Subtyping method: HYDRA vs. normative-deviation clustering — **both, then compare**
 
-We will not pick a winner in advance. HYDRA (Varol et al., 2017) defines subtypes by the *direction* of patient–control separation, which suppresses confound-driven clusters; normative modeling (Marquand et al., 2016, 2019) defines subtypes by *patterns of departure* from a control-based reference, which can find structure invisible to raw-similarity methods. They answer subtly different questions, so the plan is to run both plus unsupervised baselines (k-means, hierarchical clustering, i.e., the Drysdale-style pipeline with the safeguards demanded by Dinga et al., 2019) and compare them **under identical LOSO conditions** using Paper 1's replication metrics. The comparison itself — which method, if any, yields cross-site-replicable subtypes — is a planned contribution, not a foregone conclusion.
+We will not pick a winner in advance. HYDRA (Varol et al., 2017) defines subtypes by the *direction* of patient–control separation, which suppresses confound-driven clusters; normative modeling (Marquand et al., 2016, 2019) defines subtypes by *patterns of departure* from a control-based reference, which can find structure invisible to raw-similarity methods. They answer subtly different questions, so the plan is to run both plus unsupervised baselines (k-means, hierarchical clustering, i.e., the Drysdale-style pipeline with the safeguards demanded by Dinga et al., 2019) and compare them **under identical LOSO conditions** using the companion repository's replication metrics. The comparison itself — which method, if any, yields cross-site-replicable subtypes — is a planned contribution, not a foregone conclusion.
 
 ### D2. Choosing the number of subtypes k — split-half stability vs. silhouette
 
@@ -40,7 +40,7 @@ Two candidate rules:
 
 ### D3. Normative reference model
 
-Fit control-only models per connectivity edge conditional on age and sex, per Marquand et al. (2016). Site is handled by Paper 1's ComBat harmonization *before* modeling; residual site effects are checked in QC rather than modeled twice. Open sub-decision (parametric Gaussian vs. more flexible reference models) is governed by the parametric/non-parametric guide below.
+Fit control-only models per connectivity edge conditional on age and sex, per Marquand et al. (2016). Site is handled by the companion repository's ComBat harmonization *before* modeling; residual site effects are checked in QC rather than modeled twice. Open sub-decision (parametric Gaussian vs. more flexible reference models) is governed by the parametric/non-parametric guide below.
 
 ### D4. Clinical characterization
 
@@ -52,7 +52,7 @@ Per the scope boundary in INTRODUCTION.md, we do not assume *a priori* that disc
 
 ### D6. How the methods will be compared head-to-head
 
-HYDRA, normative-deviation clustering, and the unsupervised baselines are evaluated on an identical footing: the same LOSO folds, the same k-selection rule (D2), the same Paper 1 replication metrics, and the same out-of-site clinical-association battery (D4). A method "wins" only if it (a) produces stable solutions out-of-site **and** (b) yields clinical associations that replicate on held-out sites. Stability without clinical validity, or vice versa, is reported as a partial result, because either alone is exactly the profile of the failed biotype claims this series is designed to avoid.
+HYDRA, normative-deviation clustering, and the unsupervised baselines are evaluated on an identical footing: the same LOSO folds, the same k-selection rule (D2), the same companion replication metrics, and the same out-of-site clinical-association battery (D4). A method "wins" only if it (a) produces stable solutions out-of-site **and** (b) yields clinical associations that replicate on held-out sites. Stability without clinical validity, or vice versa, is reported as a partial result, because either alone is exactly the profile of the failed biotype claims this work is designed to avoid.
 
 ## Parametric vs. non-parametric decision guide
 
@@ -70,7 +70,7 @@ flowchart TD
 
 Concrete rules:
 
-- **LOSO replication metrics (inherited from Paper 1): default to permutation/sign-based inference.** Null distributions are generated by shuffling, not by assuming normality, because held-out sites are few and their metric values need not be normally distributed. Parametric p-values, if ever shown, must be accompanied by the permutation version.
+- **LOSO replication metrics (inherited from the companion repository): default to permutation/sign-based inference.** Null distributions are generated by shuffling, not by assuming normality, because held-out sites are few and their metric values need not be normally distributed. Parametric p-values, if ever shown, must be accompanied by the permutation version.
 - **Effect-map correlations (e.g., comparing subtype effect maps across sites): Spearman by default, Pearson reported alongside.** Justification: rank-based (Spearman) correlation is robust to a handful of extreme connectivity values — and connectivity matrices routinely contain outlier edges from residual motion or harmonization edge cases. Pearson is shown because it is the literature's common currency and because large Spearman–Pearson disagreement is itself a QC red flag.
 - **Normative reference models:** start with the standard control-only regression per edge (Marquand et al., 2016). If z-map histograms on held-out *controls* are markedly non-standard-normal, treat that as a model-misfit flag and move to more flexible (less parametric) reference models — the reference must be validated on controls before any patient z-score is trusted.
 - **Clinical association tests:** mixed-effects models for continuous outcomes; if residual diagnostics fail, fall back to rank-based or permutation tests within the LOSO folds.
@@ -79,9 +79,9 @@ The meta-rule: **when parametric and non-parametric answers disagree, the non-pa
 
 ## Hygiene rules (non-negotiable)
 
-1. **Site-aware splitting only.** All discovery, model selection (including choosing k), and tuning happen inside the Paper 1 LOSO loop: train on N−1 sites, evaluate on the held-out site. Random k-fold cross-validation across subjects from mixed sites is forbidden for any headline number, because near-duplicate site signals inflate performance (the pseudoreplication-by-site problem; cf. Varoquaux, 2018).
+1. **Site-aware splitting only.** All discovery, model selection (including choosing k), and tuning happen inside the companion LOSO loop: train on N−1 sites, evaluate on the held-out site. Random k-fold cross-validation across subjects from mixed sites is forbidden for any headline number, because near-duplicate site signals inflate performance (the pseudoreplication-by-site problem; cf. Varoquaux, 2018).
 2. **Pseudoreplication.** Multiple scans or repeated measures from the same participant must never straddle a train/test boundary. Splits are defined on participants, and participants nest within sites.
-3. **No leakage through harmonization or the normative reference.** ComBat parameters and normative reference models are estimated **on training data only** and then applied to the held-out site; controls from the held-out site are never used to fit the reference they will be judged against. (This is the same leakage rule Paper 1 enforces for harmonization; we extend it to normative models.)
+3. **No leakage through harmonization or the normative reference.** ComBat parameters and normative reference models are estimated **on training data only** and then applied to the held-out site; controls from the held-out site are never used to fit the reference they will be judged against. (This is the same leakage rule the companion repository enforces for harmonization; we extend it to normative models.)
 4. **Pre-registration plan.** Before the DUA-dependent real-data run, we will pre-register: the two subtyping pipelines, the k-selection rule (D2), the LOSO evaluation, the primary stability metric, and the clinical-association tests with their multiple-comparison correction. Deviations after pre-registration must be labeled exploratory.
 5. **Seeds and reproducibility.** Every stochastic step (HYDRA initialization, k-means restarts, split-half partitions, permutations) takes an explicit seed recorded in the run config. Default master seed: `20250201`; split-half and permutation repetitions derive seeds deterministically from it. `python -m pytest -q` and `make benchmark` must pass on synthetic data before any PR touching `src/` is merged.
 6. **Negative results are publishable.** Following Dinga et al. (2019), a null LOSO result is reported with the achieved sensitivity, not explained away.

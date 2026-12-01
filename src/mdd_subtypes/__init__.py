@@ -1,4 +1,4 @@
-"""Utilities for the MDD connectivity-subtype pipelines (Paper 2).
+"""Utilities for the MDD connectivity-subtype pipelines.
 
 The package holds the analysis utilities that ``docs/METHODS.md`` plans to
 use: the split-half stability machinery behind the k-selection rule (D2)

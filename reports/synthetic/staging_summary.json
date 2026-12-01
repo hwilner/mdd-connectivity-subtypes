@@ -8,7 +8,7 @@
     "n_subjects": 480
   },
   "known_limitations": [
-    "The generator plants a site offset on every feature. This repository does not harmonize: ComBat is Paper 1's job, in hwilner/mdd-subtyping-replication-framework. The site offset therefore stays in the deviation scores and inflates the residual spread, which is why the stability curve below does not recover the planted two-subtype structure.",
+    "The generator plants a site offset on every feature. This repository does not harmonize: ComBat is the companion repository's job, in hwilner/mdd-subtyping-replication-framework. The site offset therefore stays in the deviation scores and inflates the residual spread, which is why the stability curve below does not recover the planted two-subtype structure.",
     "The stability curve peaks at k = 1 for every dataset, because a one-cluster solution cannot disagree with itself. This is the degeneracy recorded as D-002 in docs/DECISIONS.md.",
     "Nothing in this report is a finding about depression. The subjects are synthetic."
   ],

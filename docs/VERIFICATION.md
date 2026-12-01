@@ -92,8 +92,8 @@ The workflow `.github/workflows/ci.yml` runs on every push to `main` and on ever
 
 - **No real subject data.** No REST-meta-MDD derivative was read, staged, or analysed. The data use agreement is still pending. Nothing here is a result about major depressive disorder.
 - **No HYDRA implementation.** Decision D1's first route is not implemented; issue #9 stays open. The staging path exercises the normative-deviation route only.
-- **No harmonization.** ComBat is Paper 1's responsibility. The generator plants a site offset on every feature precisely so that the report shows what an unharmonized deviation map looks like, which is why the stability curve does not recover the planted two-subtype structure.
-- **No leave-one-site-out evaluation.** The stability machinery splits a sample in half at random; it does not hold out sites. The LOSO framework is inherited from Paper 1 and is not re-implemented here.
+- **No harmonization.** ComBat is the companion repository's responsibility. The generator plants a site offset on every feature precisely so that the report shows what an unharmonized deviation map looks like, which is why the stability curve does not recover the planted two-subtype structure.
+- **No leave-one-site-out evaluation.** The stability machinery splits a sample in half at random; it does not hold out sites. The LOSO framework is inherited from the companion repository and is not re-implemented here.
 - **No clinical association analysis.** Decision D4 is not implemented.
 - **The k-selection rule is unchanged and still degenerate.** See D-002.
 - **The scope of the dataset is undecided.** See D-001.

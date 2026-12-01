@@ -1,18 +1,18 @@
-# Extended Introduction — MDD Connectivity Subtypes (Paper 2)
+# Extended Introduction — MDD Connectivity Subtypes
 
-> **Series note:** This is **Paper 2 of 3** in the MDD subtyping series. It **builds on Paper 1** (`mdd-subtyping-replication-framework`), which delivers the ComBat harmonization pipeline, the leave-one-site-out (LOSO) replication framework with three replication metrics, a registry of eight published MDD findings, and staging scripts (`make benchmark`). Paper 2's subtype assignments and models are designed to become inputs to Paper 3 (`mdd-ssri-response-prediction`).
+> **Companion repository:** This work **builds on** `mdd-subtyping-replication-framework`, which delivers the ComBat harmonization pipeline, the leave-one-site-out (LOSO) replication framework with three replication metrics, a registry of eight published MDD findings, and staging scripts (`make benchmark`). The subtype assignments and models built here are designed to become inputs to later work on treatment-response prediction.
 
 This document assumes **no background in neuroscience, medicine, or statistics**. Every technical idea is introduced with a tiny made-up example you can verify with pencil and paper, then the intuition, then — only at the end — the name or formula, used purely as shorthand for the procedure you already did. For a technical summary, see [docs/INTRODUCTION.md](INTRODUCTION.md).
 
-**Concept figure.** Harmonized connectivity matrices (Paper 1's output) flow into three subtyping routes — HYDRA, normative-deviation clustering, and classical baselines — and every claimed subtype must survive leave-one-site-out validation before feeding Paper 3 (standalone version: [figures/concept_figure.md](figures/concept_figure.md)):
+**Concept figure.** Harmonized connectivity matrices (the companion repository's output) flow into three subtyping routes — HYDRA, normative-deviation clustering, and classical baselines — and every claimed subtype must survive leave-one-site-out validation before feeding later work (standalone version: [figures/concept_figure.md](figures/concept_figure.md)):
 
 ```mermaid
 flowchart LR
-    A["Harmonized connectivity matrices<br/>(Paper 1 output)"] --> H["HYDRA<br/>semi-supervised subtypes"]
+    A["Harmonized connectivity matrices<br/>(companion repository output)"] --> H["HYDRA<br/>semi-supervised subtypes"]
     A --> N["Normative modeling<br/>deviation-map subtypes"]
     A --> B["Baselines<br/>k-means / hierarchical"]
     H & N & B --> V{"Leave-one-site-out<br/>validation"}
-    V --> R["Cross-site-replicable subtypes?<br/>+ inputs for Paper 3"]
+    V --> R["Cross-site-replicable subtypes?<br/>+ inputs for later work"]
 ```
 
 ## 1. One diagnosis, many conditions?
@@ -80,7 +80,7 @@ Now subtyping becomes: *do patients share patterns of departure from normal?* Tw
 ```mermaid
 flowchart TB
     subgraph "Two routes to subtypes"
-        A[Harmonized connectivity matrices<br/>Paper 1 output] --> H[HYDRA<br/>group patients by HOW they<br/>differ FROM healthy controls]
+        A[Harmonized connectivity matrices<br/>companion repository output] --> H[HYDRA<br/>group patients by HOW they<br/>differ FROM healthy controls]
         A --> N[Normative modeling<br/>fit expected curves on controls,<br/>compute per-patient deviation maps,<br/>cluster the deviation patterns]
         A --> B[Baselines: k-means / hierarchical<br/>on raw connectivity]
         H & N & B --> V{Leave-one-site-out validation}
@@ -101,11 +101,11 @@ Two years later, Dinga and colleagues attempted a careful methodological replica
 
 The field's takeaway: **subtype claims must survive adversarial, out-of-sample testing — ideally on entirely different hospital sites.** A scanner in Beijing and a scanner in Chengdu produce systematically different numbers. If a subtype structure is real biology, it should show up in both. If it only shows up where it was discovered, it's likely an artifact of that site.
 
-This is exactly what Paper 1 built: **leave-one-site-out (LOSO)** validation — hide one hospital completely, learn all subtypes on the remaining N−1, then ask whether held-out patients at the hidden hospital slot into the same subtypes with the same clinical associations. Repeat, hiding each site in turn. Combined with **ComBat harmonization** [6] — which removes each site's systematic scanner offset while preserving biology (worked example in Paper 1's extended introduction) — LOSO is the honesty test this whole series is built around.
+This is exactly what the companion repository `mdd-subtyping-replication-framework` built: **leave-one-site-out (LOSO)** validation — hide one hospital completely, learn all subtypes on the remaining N−1, then ask whether held-out patients at the hidden hospital slot into the same subtypes with the same clinical associations. Repeat, hiding each site in turn. Combined with **ComBat harmonization** [6] — which removes each site's systematic scanner offset while preserving biology (worked example in the companion repository's extended introduction) — LOSO is the honesty test this whole investigation is built around.
 
 ```mermaid
 flowchart LR
-    subgraph "LOSO loop (inherited from Paper 1)"
+    subgraph "LOSO loop (inherited from the companion repository)"
         T[Train subtype model<br/>on N-1 sites] --> E[Apply to held-out site]
         E --> M[Measure stability &<br/>clinical association there]
         M --> R{Repeat for every site}
@@ -116,17 +116,11 @@ flowchart LR
 
 ## 8. The data and the honest dependency
 
-REST-meta-MDD Phase II (~2,400 subjects, ~25 sites [1][8]) is the harmonized multi-site resting-state depression resource this paper uses, and the one whose many separate hospitals make the out-of-site test of Section 7 possible. A larger release from the same consortium now exists; the scope question it raises is recorded in [docs/DECISIONS.md](DECISIONS.md). Access is governed by a **Data Use Agreement (DUA)** through the R-fMRI Maps Project. Until that is in place, everything here runs on synthetic data via the Paper 1 staging pipeline (`make benchmark`), which verifies the machinery end-to-end but cannot answer the scientific question. We say this plainly because pretending otherwise is how the field got into the Drysdale situation.
+REST-meta-MDD Phase II (~2,400 subjects, ~25 sites [1][8]) is the harmonized multi-site resting-state depression resource this paper uses, and the one whose many separate hospitals make the out-of-site test of Section 7 possible. A larger release from the same consortium now exists; the scope question it raises is recorded in [docs/DECISIONS.md](DECISIONS.md). Access is governed by a **Data Use Agreement (DUA)** through the R-fMRI Maps Project. Until that is in place, everything here runs on synthetic data via the companion repository's staging pipeline (`make benchmark`), which verifies the machinery end-to-end but cannot answer the scientific question. We say this plainly because pretending otherwise is how the field got into the Drysdale situation.
 
-## 9. Where this paper sits in the series
+## 9. Relation to later work
 
-```mermaid
-flowchart LR
-    P1["Paper 1<br/>mdd-subtyping-replication-framework<br/>ComBat harmonization + LOSO benchmark<br/>+ registry of 8 published findings"]
-    P2["Paper 2 (this repo)<br/>mdd-connectivity-subtypes<br/>HYDRA + normative-deviation subtypes,<br/>validated leave-one-site-out"]
-    P3["Paper 3<br/>mdd-ssri-response-prediction<br/>Do subtypes predict SSRI response?"]
-    P1 --> P2 --> P3
-```
+The subtype assignments, trained models, and deviation maps produced here are designed to become direct inputs to later work on treatment-response prediction. This repository itself stops at the existence and clinical characterization of cross-site-replicable subtypes.
 
 ## References
 
